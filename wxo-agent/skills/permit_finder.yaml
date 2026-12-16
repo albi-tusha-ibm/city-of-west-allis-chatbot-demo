@@ -1,0 +1,24 @@
+id: permit_licensing_wizard
+name: "Building Inspection & Licensing Permit Eligibility Wizard"
+description: "Determines permit requirements, municipal code rules (Chapter 12), and fee calculation"
+inputs:
+  - name: project_category
+    type: string
+    description: "Type of project (fence, deck, electrical, plumbing, dumpster, rummage sale, pet license)"
+  - name: square_footage
+    type: number
+    optional: true
+    description: "Square footage for building additions or decks"
+outputs:
+  - name: permit_required
+    type: boolean
+  - name: fee_estimate
+    type: string
+  - name: approval_sla
+    type: string
+  - name: documents_checklist
+    type: array
+    items:
+      type: string
+  - name: opengov_url
+    type: string

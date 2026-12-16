@@ -1,0 +1,18 @@
+id: waste_recycling_engine
+name: "DPW Curbside Route & Municipal Drop-Off Site Engine"
+description: "Identifies weekly garbage days, bi-weekly Week A/B recycling schedules, and drop-off site rules"
+inputs:
+  - name: street_address
+    type: string
+    description: "Resident street name, intersection, or full address"
+outputs:
+  - name: collection_day
+    type: string
+  - name: recycle_cycle
+    type: string
+  - name: bulk_items_eligible
+    type: boolean
+  - name: drop_off_site_hours
+    type: string
+  - name: drop_off_address
+    type: string

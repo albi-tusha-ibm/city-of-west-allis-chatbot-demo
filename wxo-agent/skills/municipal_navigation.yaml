@@ -1,0 +1,17 @@
+id: municipal_deep_navigator
+name: "Municipal Deep Navigation & Semantic Routing"
+description: "Resolves constituent queries to exact West Allis municipal pages, forms, and department contacts"
+inputs:
+  - name: query
+    type: string
+    description: "The constituent's natural language question or request"
+outputs:
+  - name: target_page
+    type: string
+    description: "The corresponding application page id (e.g. 'permits', 'waste', 'payments', 'parking', 'fixit')"
+  - name: anchor_id
+    type: string
+    description: "Specific DOM element id or form anchor to highlight"
+  - name: guidance_text
+    type: string
+    description: "Plain English summary of the service with direct actionable steps"

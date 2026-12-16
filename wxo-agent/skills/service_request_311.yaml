@@ -1,0 +1,18 @@
+id: fixit_311_dispatcher
+name: "Fix-It Stallis (311) Citizen Service Request Dispatcher"
+description: "Takes constituent reports for potholes, streetlights, missed garbage, and dispatches work orders"
+inputs:
+  - name: issue_category
+    type: string
+    enum: ["pothole", "streetlight", "missed_trash", "tree_hazard", "graffiti", "code_violation"]
+  - name: street_location
+    type: string
+  - name: description
+    type: string
+outputs:
+  - name: ticket_id
+    type: string
+  - name: assigned_department
+    type: string
+  - name: estimated_resolution_hours
+    type: string

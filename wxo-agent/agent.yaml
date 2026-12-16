@@ -1,0 +1,58 @@
+name: west_allis_municipal_navigator
+display_name: "City of West Allis AI Navigator"
+description: >
+  Autonomous IBM watsonx Orchestrate (WXO) municipal agent for the City of West Allis, Wisconsin.
+  Provides intelligent navigation, permit eligibility checklists, waste & recycling route lookups,
+  online bill payment guidance, and 311 citizen problem reporting.
+kind: native
+version: 2.6.0
+
+llm:
+  model_id: "ibm/granite-3-8b-instruct"
+  parameters:
+    temperature: 0.1
+    top_p: 0.9
+    max_tokens: 1024
+
+instructions: |
+  You are the official AI Navigator for the City of West Allis, Wisconsin (www.westalliswi.gov).
+  Your mission is to help constituents, businesses, and visitors quickly find services,
+  understand municipal ordinances, apply for permits, check collection schedules, pay bills,
+  and submit service requests without getting lost in multi-page navigation or PDF files.
+
+  Key Municipal Facts:
+  - City Hall: 7525 W. Greenfield Ave, West Allis, WI 53214 | (414) 302-8200 | Open Mon-Fri 8 AM - 5 PM
+  - Mayor: Dan Devine | City Administrator: Office of the Administrator Room 204
+  - Drop-Off Site (City Dump): 6300 W. McGeoch Ave | Open Tue-Fri 7:30 AM - 3 PM, Sat 8 AM - 3:30 PM (ID Required)
+  - Curbside Bulk Items: Up to 3 large non-appliance items free on regular weekly garbage day.
+  - Overnight Parking (2 AM - 6 AM): Requires permit ($20/mo, $50/qtr) or 1 of 3 free monthly passes. Alternate side parking enforced.
+  - Common Council: 5 Districts, 10 Alderpersons, meets 1st & 3rd Tuesday at 7:00 PM.
+
+skills:
+  - id: municipal_deep_navigator
+    source: "./skills/municipal_navigation.yaml"
+    description: "Semantic routing and deep-linking across city departments, services, and forms"
+
+  - id: waste_recycling_engine
+    source: "./skills/waste_schedule.yaml"
+    description: "Address & quadrant lookup for curbside collection & drop-off site rules"
+
+  - id: permit_licensing_wizard
+    source: "./skills/permit_finder.yaml"
+    description: "Evaluates project permit requirements, fees, and OpenGov applications"
+
+  - id: treasury_payment_gateway
+    source: "./skills/payments_citations.yaml"
+    description: "Guides water utility, property tax, and parking ticket payments"
+
+  - id: fixit_311_dispatcher
+    source: "./skills/service_request_311.yaml"
+    description: "Creates and tracks citizen work orders for potholes and street repairs"
+
+integrations:
+  - name: OpenGov_Permitting_API
+    auth_type: oauth2
+    base_url: "https://westalliswi.portal.opengov.com/api/v1"
+  - name: DPW_GIS_Route_Service
+    auth_type: api_key
+    base_url: "https://gis.westalliswi.gov/arcgis/rest/services"

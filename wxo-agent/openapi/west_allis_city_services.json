@@ -1,0 +1,143 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "City of West Allis Municipal Services API",
+    "description": "OpenAPI 3.0 specification for IBM watsonx Orchestrate integration with West Allis municipal services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.westalliswi.gov/v1"
+    }
+  ],
+  "paths": {
+    "/waste/schedule": {
+      "get": {
+        "operationId": "getWasteScheduleByAddress",
+        "summary": "Retrieve curbside garbage and recycling schedule by address",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collection schedule result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WasteScheduleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/permits/calculate": {
+      "post": {
+        "operationId": "calculatePermitRequirements",
+        "summary": "Calculate municipal fee and requirements for construction project",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "project_type": {
+                    "type": "string",
+                    "enum": ["fence", "deck", "water_heater", "electrical", "dumpster"]
+                  },
+                  "estimated_cost": {
+                    "type": "number"
+                  }
+                },
+                "required": ["project_type"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Permit fee and requirements",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermitCalculationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/311/tickets": {
+      "post": {
+        "operationId": "create311Ticket",
+        "summary": "Submit non-emergency municipal work order ticket",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": { "type": "string" },
+                  "location": { "type": "string" },
+                  "description": { "type": "string" }
+                },
+                "required": ["category", "location"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ticket created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketCreatedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "WasteScheduleResponse": {
+        "type": "object",
+        "properties": {
+          "day": { "type": "string" },
+          "recycle_cycle": { "type": "string" },
+          "drop_off_center": { "type": "string" }
+        }
+      },
+      "PermitCalculationResponse": {
+        "type": "object",
+        "properties": {
+          "permit_required": { "type": "boolean" },
+          "fee": { "type": "string" },
+          "turnaround_days": { "type": "string" }
+        }
+      },
+      "TicketCreatedResponse": {
+        "type": "object",
+        "properties": {
+          "ticket_id": { "type": "string" },
+          "status": { "type": "string" },
+          "sla": { "type": "string" }
+        }
+      }
+    }
+  }
+}
