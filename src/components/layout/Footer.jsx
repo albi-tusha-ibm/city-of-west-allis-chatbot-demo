@@ -1,192 +1,137 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Clock, ExternalLink, ShieldCheck, Sparkles, Building, Heart } from 'lucide-react';
-import { cityInfo, departments } from '../../data/cityData';
 
-export default function Footer({ setActivePage, onOpenChat }) {
+export default function Footer({ setActivePage, onOpenChat, onToggleDemo }) {
   return (
-    <footer className="bg-stallis-navy text-slate-300 pt-12 pb-8 border-t-4 border-stallis-gold">
+    <footer className="bg-white text-slate-700 border-t border-gray-200 pt-10 pb-8 font-sans">
       <div className="max-w-7xl mx-auto px-4">
         
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-gray-200 items-start">
           
-          {/* Column 1: City Hall & Contact */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-stallis-gold text-stallis-navy font-bold flex items-center justify-center font-serif text-lg">
-                WA
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white font-serif">City of West Allis</h3>
-                <p className="text-xs text-stallis-gold font-medium">State of Wisconsin</p>
+          {/* Logo & App Download */}
+          <div className="md:col-span-5 space-y-4">
+            <img
+              src="https://cmsv2-assets.apptegy.net/uploads/25303/logo/28116/City_of_West_Allis_Logo.png"
+              alt="City of West Allis"
+              className="h-16 w-auto object-contain"
+              onError={(e) => {
+                e.target.style.display = 'none';
+              }}
+            />
+
+            <div>
+              <h3 className="text-sm font-bold text-westallis-teal uppercase tracking-wider mb-2">
+                Download Our App
+              </h3>
+              <div className="flex items-center space-x-3">
+                <a
+                  href="https://aptg.co/5JqXTB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block hover:opacity-90 transition-opacity"
+                  title="Download on Apple App Store"
+                >
+                  <div className="bg-black text-white px-3 py-1.5 rounded flex items-center space-x-1.5 text-[11px] font-semibold">
+                    <span>App Store</span>
+                  </div>
+                </a>
+
+                <a
+                  href="https://aptg.co/sQm_Sj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block hover:opacity-90 transition-opacity"
+                  title="Download on Google Play"
+                >
+                  <div className="bg-black text-white px-3 py-1.5 rounded flex items-center space-x-1.5 text-[11px] font-semibold">
+                    <span>Google Play</span>
+                  </div>
+                </a>
               </div>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Serving our community of 60,000 residents with excellence, transparent government, vibrant business corridors, and safe neighborhoods.
+            {/* Social Icons */}
+            <div className="flex items-center space-x-3 pt-2">
+              <a
+                href="https://www.facebook.com/westalliswigov/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded bg-[#3B5998] text-white flex items-center justify-center font-bold text-xs hover:opacity-90"
+                aria-label="Visit us on Facebook"
+              >
+                f
+              </a>
+              <a
+                href="https://www.youtube.com/user/westalliscitychannel"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded bg-[#FF0000] text-white flex items-center justify-center font-bold text-xs hover:opacity-90"
+                aria-label="Visit us on Youtube"
+              >
+                ▶
+              </a>
+              <a
+                href="https://www.instagram.com/cityofwestallis/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded bg-[#E5017B] text-white flex items-center justify-center font-bold text-xs hover:opacity-90"
+                aria-label="Visit us on Instagram"
+              >
+                ig
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="md:col-span-3 space-y-2 text-xs">
+            <h3 className="text-sm font-bold text-westallis-teal uppercase tracking-wider mb-2">
+              Resident Quick Links
+            </h3>
+            <p><button onClick={() => setActivePage('payments')} className="hover:text-westallis-orange">Pay Water Utility Bill</button></p>
+            <p><button onClick={() => setActivePage('permits')} className="hover:text-westallis-orange">Apply for Permits / Licenses</button></p>
+            <p><button onClick={() => setActivePage('waste')} className="hover:text-westallis-orange">City Dump & Drop-Off Site</button></p>
+            <p><button onClick={() => setActivePage('parking')} className="hover:text-westallis-orange">Overnight Parking Permits</button></p>
+            <p><button onClick={() => setActivePage('fixit')} className="hover:text-westallis-orange">Report a Problem / Ask a Question</button></p>
+            <p><button onClick={() => setActivePage('government')} className="hover:text-westallis-orange">Common Council Directory</button></p>
+          </div>
+
+          {/* Find Us */}
+          <div className="md:col-span-4 space-y-2 text-xs text-slate-700">
+            <h3 className="text-sm font-bold text-westallis-teal uppercase tracking-wider mb-2">
+              Find Us
+            </h3>
+            <p className="font-semibold text-slate-900">City of West Allis</p>
+            <p>7525 W. Greenfield Ave.</p>
+            <p>West Allis, WI 53214</p>
+            <p className="pt-1">
+              Number: <a href="tel:414-302-2489" className="text-westallis-teal font-semibold hover:underline">414-302-2489</a>
             </p>
-
-            <div className="space-y-2 text-xs">
-              <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 text-stallis-gold mt-0.5 flex-shrink-0" />
-                <span>{cityInfo.address}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-stallis-gold flex-shrink-0" />
-                <span>General: {cityInfo.phone}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4 text-stallis-gold flex-shrink-0" />
-                <span>{cityInfo.hours}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 2: Quick Resident Services */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
-              Resident Services
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  onClick={() => setActivePage('payments')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Pay Water & Sewer Utility Bill
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('permits')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Building & Fence Permits Online
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('waste')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Garbage, Recycling & Dump Schedule
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('parking')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Overnight Street Parking Permits
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('fixit')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Report Pothole / Streetlight (Fix-It 311)
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('records')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Voting, Elections & Polling Places
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: City Government & Key Depts */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">
-              Government & Depts
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  onClick={() => setActivePage('government')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Mayor Dan Devine's Office
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('government')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Common Council (5 Districts)
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('departments')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Department of Public Works (DPW)
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('departments')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  Building Inspection & Code
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('departments')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  West Allis Police Department
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => setActivePage('departments')}
-                  className="hover:text-stallis-gold transition-colors text-left"
-                >
-                  West Allis Public Library
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: AI Navigator & Tech Stack */}
-          <div className="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
-            <div className="flex items-center space-x-2 text-wxo-cyan">
-              <Sparkles className="w-5 h-5 text-wxo-blue animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-white">
-                IBM watsonx Orchestrate
-              </span>
-            </div>
-            <p className="text-xs text-slate-400">
-              This municipal demonstration uses IBM watsonx Orchestrate (WXO) to provide direct answers and instant navigation for West Allis constituents.
+            <p className="pt-1">
+              <button
+                onClick={() => setActivePage('fixit')}
+                className="text-westallis-teal font-semibold hover:text-westallis-orange underline text-left"
+              >
+                Contact us using our Let Us Help portal
+              </button>
             </p>
-            <button
-              onClick={() => onOpenChat("Show me all the municipal services you can help with")}
-              className="w-full py-2 bg-wxo-blue hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center space-x-1.5 shadow-wxo"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Launch WXO Navigator</span>
-            </button>
           </div>
 
         </div>
 
-        {/* Bottom Disclaimer & Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        {/* Bottom Apptegy Copyright & Secret Demo Trigger */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
           <p>
-            © {new Date().getFullYear()} City of West Allis, Wisconsin. All Rights Reserved. • ADA Compliant & Equal Opportunity Municipal Employer.
+            Copyright © {new Date().getFullYear()} City of West Allis. All rights reserved. Powered By <a href="https://www.apptegy.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-800">Apptegy</a>
           </p>
-          <div className="flex items-center space-x-4">
-            <span className="text-slate-400">That's Why It's Stallis</span>
+          <div className="flex items-center space-x-3 text-[11px] text-slate-400">
+            <span>Municipal Demonstration Prototype</span>
             <span>•</span>
-            <span className="text-wxo-cyan font-mono">Powered by IBM watsonx</span>
+            <button
+              onClick={onToggleDemo}
+              className="hover:text-westallis-teal underline"
+              title="Toggle Executive Presentation Bar (Alt+D)"
+            >
+              Presenter Mode
+            </button>
           </div>
         </div>
 

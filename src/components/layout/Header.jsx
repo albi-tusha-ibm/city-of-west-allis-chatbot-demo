@@ -2,31 +2,19 @@ import React, { useState } from 'react';
 import {
   Search,
   Globe,
-  Phone,
-  Building,
   Menu,
   X,
-  Sparkles,
   ChevronDown,
-  FileText,
-  CreditCard,
-  Truck,
-  Car,
-  Home,
-  Shield,
-  Vote,
-  Calendar,
-  Layers,
+  Phone,
   MapPin,
-  ExternalLink,
-  MessageSquare
+  ExternalLink
 } from 'lucide-react';
-import { cityInfo, departments } from '../../data/cityData';
 
 export default function Header({ activePage, setActivePage, onOpenChat }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const handleNavClick = (pageId, anchor = null) => {
     setActivePage(pageId);
@@ -45,139 +33,119 @@ export default function Header({ activePage, setActivePage, onOpenChat }) {
     if (!searchQuery.trim()) return;
     onOpenChat(searchQuery);
     setSearchQuery('');
+    setSearchOpen(false);
   };
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-[48px] sm:top-[44px] z-30 shadow-sm">
-      {/* Top Utility Sub-Header */}
-      <div className="bg-slate-100 border-b border-slate-200 text-xs text-slate-600 px-4 py-1.5 hidden md:block">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-6">
-            <span className="flex items-center space-x-1.5 font-medium">
-              <MapPin className="w-3.5 h-3.5 text-stallis-navy" />
-              <span>City Hall: {cityInfo.address}</span>
-            </span>
-            <span className="flex items-center space-x-1.5">
-              <Phone className="w-3.5 h-3.5 text-stallis-navy" />
-              <span>Main Phone: {cityInfo.phone}</span>
-            </span>
-            <span className="text-emerald-700 font-semibold flex items-center space-x-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>City Hall Open (8 AM - 5 PM)</span>
-            </span>
-          </div>
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={() => onOpenChat("How can I translate this page or get language assistance?")}
-              className="hover:text-stallis-navy flex items-center space-x-1"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>Translate / Español</span>
-            </button>
-            <button
-              onClick={() => handleNavClick('departments')}
-              className="hover:text-stallis-navy font-medium"
-            >
-              City Directory
-            </button>
-            <button
-              onClick={() => handleNavClick('government')}
-              className="hover:text-stallis-navy font-medium"
-            >
-              Common Council
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Branding & Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4">
-        <div className="flex items-center justify-between gap-4">
-          
-          {/* Official City Logo & Seal */}
-          <div
-            onClick={() => handleNavClick('home')}
-            className="flex items-center space-x-3 cursor-pointer group"
-          >
-            {/* Municipal Seal Icon */}
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-stallis-navy text-stallis-gold border-2 border-stallis-gold flex items-center justify-center shadow-md relative overflow-hidden flex-shrink-0 group-hover:scale-105 transition-transform">
-              <div className="text-center font-serif font-black leading-tight">
-                <span className="text-lg sm:text-xl font-bold tracking-tighter text-white">WA</span>
-                <span className="block text-[8px] uppercase tracking-widest text-stallis-gold">1906</span>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center space-x-2">
-                <h1 className="text-xl sm:text-2xl font-black text-stallis-navy tracking-tight font-serif leading-none">
-                  City of West Allis
-                </h1>
-                <span className="text-xs font-bold text-stallis-gold hidden sm:inline uppercase tracking-widest bg-stallis-navy px-1.5 py-0.5 rounded">
-                  WISCONSIN
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 font-medium tracking-wide mt-0.5">
-                Official Municipal Portal & Digital City Hall
-              </p>
-            </div>
-          </div>
-
-          {/* Search Bar + Watsonx Chat Launch Button */}
-          <div className="hidden lg:flex items-center space-x-3 flex-1 max-w-lg mx-4">
-            <form onSubmit={handleSearchSubmit} className="relative w-full">
-              <input
-                type="text"
-                placeholder="Search municipal services, permits, garbage day..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-24 py-2 bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 focus:border-stallis-blue rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-stallis-blue/20 transition-all shadow-inner"
-              />
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-              <button
-                type="submit"
-                className="absolute right-1.5 top-1 px-3 py-1.5 bg-stallis-navy hover:bg-stallis-blue text-white rounded-md text-xs font-semibold transition-colors flex items-center space-x-1"
-              >
-                <span>Search</span>
-              </button>
-            </form>
-          </div>
-
-          {/* Right Action: Watsonx AI Navigator Button & Mobile Menu Toggle */}
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={() => onOpenChat("What can I help you find on the City of West Allis website today?")}
-              className="px-3.5 py-2 sm:px-4 sm:py-2.5 bg-gradient-to-r from-wxo-blue to-wxo-darkblue hover:from-blue-600 hover:to-blue-800 text-white rounded-lg text-xs sm:text-sm font-bold shadow-wxo flex items-center space-x-2 transition-all transform hover:-translate-y-0.5 border border-wxo-cyan/40"
-              title="Launch IBM watsonx Orchestrate AI Navigator"
-            >
-              <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '6s' }} />
-              <span className="hidden xs:inline">Ask City AI Navigator</span>
-              <span className="xs:hidden">WXO AI</span>
-            </button>
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-700 hover:text-stallis-navy rounded-lg lg:hidden"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-30 font-sans">
+      {/* Top White Apptegy Header */}
+      <div className="max-w-7xl mx-auto px-4 py-2 sm:py-3 flex items-center justify-between">
+        
+        {/* Actual City of West Allis Logo */}
+        <div
+          onClick={() => handleNavClick('home')}
+          className="cursor-pointer flex items-center"
+        >
+          <img
+            src="https://cmsv2-assets.apptegy.net/uploads/25303/logo/28116/City_of_West_Allis_Logo.png"
+            alt="City of West Allis"
+            className="h-12 sm:h-16 w-auto object-contain"
+            onError={(e) => {
+              // Fallback clean text logo if external image is blocked
+              e.target.style.display = 'none';
+              e.target.parentNode.innerHTML = `
+                <div class="flex items-center space-x-2">
+                  <div class="w-10 h-10 rounded-full bg-[#113b4c] text-white flex items-center justify-center font-bold text-lg">WA</div>
+                  <span class="text-xl font-bold text-[#113b4c] font-serif">City of West Allis</span>
+                </div>
+              `;
+            }}
+          />
         </div>
 
-        {/* Main Desktop Navigation Menu */}
-        <nav className="hidden lg:flex items-center space-x-1 mt-3 pt-2 border-t border-slate-100">
+        {/* Right Header Navigation: Explore, Departments, Translate, Search */}
+        <div className="hidden md:flex items-center space-x-6 text-sm font-semibold text-westallis-teal">
           
           <button
             onClick={() => handleNavClick('home')}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold transition-colors ${
-              activePage === 'home' ? 'text-stallis-navy bg-slate-100' : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
-            }`}
+            className="hover:text-westallis-orange transition-colors"
           >
-            Home
+            Explore
           </button>
 
-          {/* Residents Mega Menu Trigger */}
+          <button
+            onClick={() => handleNavClick('departments')}
+            className="hover:text-westallis-orange transition-colors"
+          >
+            Departments
+          </button>
+
+          <button
+            onClick={() => onOpenChat("How can I translate this website or access language assistance?")}
+            className="flex items-center space-x-1 hover:text-westallis-orange transition-colors"
+          >
+            <Globe className="w-4 h-4 text-westallis-teal" />
+            <span>Translate</span>
+          </button>
+
+          {/* Search Trigger */}
+          <div className="relative">
+            {searchOpen ? (
+              <form onSubmit={handleSearchSubmit} className="flex items-center">
+                <input
+                  type="text"
+                  autoFocus
+                  placeholder="Search site or ask a question..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-64 pl-3 pr-8 py-1.5 border border-westallis-teal rounded text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-westallis-teal"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-2 text-westallis-teal hover:text-westallis-orange"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+              </form>
+            ) : (
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="flex items-center space-x-1 hover:text-westallis-orange transition-colors text-slate-700"
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4" />
+                <span className="text-xs uppercase tracking-wider">Search</span>
+              </button>
+            )}
+          </div>
+
+        </div>
+
+        {/* Mobile menu hamburger button */}
+        <div className="md:hidden flex items-center space-x-2">
+          <button
+            onClick={() => onOpenChat("What can I help you find on the City of West Allis website?")}
+            className="p-2 text-westallis-teal"
+            aria-label="Search"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 text-westallis-teal"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+      </div>
+
+      {/* Main Dark Teal Navigation Bar */}
+      <nav className="bg-westallis-teal text-white">
+        <div className="max-w-7xl mx-auto px-4 hidden md:flex items-center space-x-1">
+          
+          {/* Residents Submenu */}
           <div
             className="relative"
             onMouseEnter={() => setActiveDropdown('residents')}
@@ -185,163 +153,143 @@ export default function Header({ activePage, setActivePage, onOpenChat }) {
           >
             <button
               onClick={() => handleNavClick('home')}
-              className={`px-3 py-1.5 rounded-md text-sm font-bold flex items-center space-x-1 transition-colors ${
-                ['payments', 'permits', 'waste', 'parking', 'fixit'].includes(activePage)
-                  ? 'text-stallis-navy bg-slate-100'
-                  : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
+              className={`px-4 py-3 text-sm font-semibold tracking-wide flex items-center space-x-1 hover:bg-westallis-lightteal transition-colors ${
+                ['payments', 'permits', 'waste', 'parking', 'fixit'].includes(activePage) ? 'bg-westallis-lightteal' : ''
               }`}
             >
               <span>Residents</span>
-              <ChevronDown className="w-4 h-4" />
+              <ChevronDown className="w-3.5 h-3.5 opacity-80" />
             </button>
 
             {activeDropdown === 'residents' && (
-              <div className="absolute left-0 mt-1 w-80 bg-white border border-slate-200 rounded-xl shadow-xl p-3 grid gap-1.5 z-50 animate-slide-up">
-                <button
-                  onClick={() => handleNavClick('payments')}
-                  className="flex items-start space-x-3 p-2 rounded-lg hover:bg-slate-50 text-left transition-colors"
-                >
-                  <CreditCard className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <span className="text-sm font-bold text-slate-900 block">Online Payments</span>
-                    <span className="text-xs text-slate-500">Pay water bills, property taxes & citations</span>
+              <div className="absolute left-0 top-full w-96 bg-white text-slate-800 shadow-xl border border-gray-200 p-4 grid grid-cols-1 gap-2 z-50 animate-fadeIn text-xs">
+                <div className="border-b border-gray-100 pb-2 mb-1">
+                  <span className="font-bold text-westallis-teal uppercase tracking-wider block mb-1">
+                    Online Payments & Services
+                  </span>
+                  <div className="grid grid-cols-1 gap-1 text-slate-700">
+                    <button onClick={() => handleNavClick('permits')} className="text-left hover:text-westallis-orange py-0.5">Apply for Permits / Licenses</button>
+                    <button onClick={() => handleNavClick('payments', 'water')} className="text-left hover:text-westallis-orange py-0.5">Pay Water Utility Bill</button>
+                    <button onClick={() => handleNavClick('payments', 'parking')} className="text-left hover:text-westallis-orange py-0.5">Pay Parking Ticket or Citation</button>
+                    <button onClick={() => handleNavClick('payments', 'tax')} className="text-left hover:text-westallis-orange py-0.5">Property Information & Tax Bills</button>
+                    <button onClick={() => handleNavClick('fixit')} className="text-left hover:text-westallis-orange py-0.5">Report a Problem / Fix-It Stallis</button>
+                    <button onClick={() => handleNavClick('government')} className="text-left hover:text-westallis-orange py-0.5">Common Council - Contact Your Alderperson</button>
                   </div>
-                </button>
+                </div>
 
-                <button
-                  onClick={() => handleNavClick('permits')}
-                  className="flex items-start space-x-3 p-2 rounded-lg hover:bg-slate-50 text-left transition-colors"
-                >
-                  <FileText className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <span className="text-sm font-bold text-slate-900 block">Permits & Licenses</span>
-                    <span className="text-xs text-slate-500">Building, fence, electrical, pet licenses</span>
+                <div>
+                  <span className="font-bold text-westallis-teal uppercase tracking-wider block mb-1">
+                    Resident Services & Schedules
+                  </span>
+                  <div className="grid grid-cols-1 gap-1 text-slate-700">
+                    <button onClick={() => handleNavClick('waste')} className="text-left hover:text-westallis-orange py-0.5">City Dump and Drop Off Site</button>
+                    <button onClick={() => handleNavClick('waste')} className="text-left hover:text-westallis-orange py-0.5">Garbage and Recycling Schedules</button>
+                    <button onClick={() => handleNavClick('parking')} className="text-left hover:text-westallis-orange py-0.5">Parking Rules and Parking Permits</button>
+                    <button onClick={() => handleNavClick('permits')} className="text-left hover:text-westallis-orange py-0.5">Do I Need a Permit?</button>
+                    <button onClick={() => handleNavClick('records')} className="text-left hover:text-westallis-orange py-0.5">Voting and Elections</button>
                   </div>
-                </button>
-
-                <button
-                  onClick={() => handleNavClick('waste')}
-                  className="flex items-start space-x-3 p-2 rounded-lg hover:bg-slate-50 text-left transition-colors"
-                >
-                  <Truck className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <span className="text-sm font-bold text-slate-900 block">Garbage & Recycling</span>
-                    <span className="text-xs text-slate-500">Pickup schedules, drop-off site (dump) hours</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleNavClick('parking')}
-                  className="flex items-start space-x-3 p-2 rounded-lg hover:bg-slate-50 text-left transition-colors"
-                >
-                  <Car className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <span className="text-sm font-bold text-slate-900 block">Parking Rules & Permits</span>
-                    <span className="text-xs text-slate-500">Overnight street permits, snow emergencies</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleNavClick('fixit')}
-                  className="flex items-start space-x-3 p-2 rounded-lg hover:bg-slate-50 text-left transition-colors"
-                >
-                  <Shield className="w-5 h-5 text-rose-600 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <span className="text-sm font-bold text-slate-900 block">Fix-It Stallis (311)</span>
-                    <span className="text-xs text-slate-500">Report potholes, streetlights & code issues</span>
-                  </div>
-                </button>
+                </div>
               </div>
             )}
           </div>
 
-          {/* Businesses Navigation */}
-          <button
-            onClick={() => handleNavClick('permits', 'business')}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold transition-colors ${
-              activePage === 'businesses' ? 'text-stallis-navy bg-slate-100' : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
-            }`}
+          {/* Visitors */}
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('visitors')}
+            onMouseLeave={() => setActiveDropdown(null)}
           >
-            Businesses
-          </button>
-
-          {/* Visitors & Events */}
-          <button
-            onClick={() => handleNavClick('events')}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold transition-colors ${
-              activePage === 'events' ? 'text-stallis-navy bg-slate-100' : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
-            }`}
-          >
-            Visitors & Events
-          </button>
-
-          {/* Government / Council / Mayor */}
-          <button
-            onClick={() => handleNavClick('government')}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold transition-colors ${
-              activePage === 'government' ? 'text-stallis-navy bg-slate-100' : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
-            }`}
-          >
-            Government & Council
-          </button>
-
-          {/* Departments Directory */}
-          <button
-            onClick={() => handleNavClick('departments')}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold transition-colors ${
-              activePage === 'departments' ? 'text-stallis-navy bg-slate-100' : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
-            }`}
-          >
-            Departments ({departments.length})
-          </button>
-
-          {/* Public Records & Elections */}
-          <button
-            onClick={() => handleNavClick('records')}
-            className={`px-3 py-1.5 rounded-md text-sm font-bold transition-colors ${
-              activePage === 'records' ? 'text-stallis-navy bg-slate-100' : 'text-slate-700 hover:text-stallis-navy hover:bg-slate-50'
-            }`}
-          >
-            Records & Elections
-          </button>
-
-        </nav>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-xl animate-fade-in max-h-[80vh] overflow-y-auto">
-          <form onSubmit={handleSearchSubmit} className="relative mb-3">
-            <input
-              type="text"
-              placeholder="Search or ask city question..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-16 py-2 bg-slate-100 border border-slate-300 rounded-lg text-sm"
-            />
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <button
-              type="submit"
-              className="absolute right-1 top-1 px-3 py-1 bg-stallis-navy text-white text-xs font-semibold rounded"
+              onClick={() => handleNavClick('events')}
+              className={`px-4 py-3 text-sm font-semibold tracking-wide flex items-center space-x-1 hover:bg-westallis-lightteal transition-colors ${
+                activePage === 'events' ? 'bg-westallis-lightteal' : ''
+              }`}
             >
-              Go
+              <span>Visitors</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-80" />
             </button>
-          </form>
 
-          <div className="grid grid-cols-1 gap-1 text-sm font-semibold text-slate-800">
-            <button onClick={() => handleNavClick('home')} className="p-2 text-left rounded hover:bg-slate-100">Home</button>
-            <button onClick={() => handleNavClick('payments')} className="p-2 text-left rounded hover:bg-slate-100 text-emerald-800">💧 Online Payments (Water & Taxes)</button>
-            <button onClick={() => handleNavClick('permits')} className="p-2 text-left rounded hover:bg-slate-100 text-amber-800">🔨 Permits & Licenses</button>
-            <button onClick={() => handleNavClick('waste')} className="p-2 text-left rounded hover:bg-slate-100 text-blue-800">♻️ Garbage, Recycling & Drop-Off Site</button>
-            <button onClick={() => handleNavClick('parking')} className="p-2 text-left rounded hover:bg-slate-100 text-indigo-800">🚗 Overnight Parking & Citations</button>
-            <button onClick={() => handleNavClick('fixit')} className="p-2 text-left rounded hover:bg-slate-100 text-rose-800">🛡️ Report a Problem (Fix-It Stallis 311)</button>
-            <button onClick={() => handleNavClick('government')} className="p-2 text-left rounded hover:bg-slate-100">🏛️ Mayor & Common Council</button>
-            <button onClick={() => handleNavClick('departments')} className="p-2 text-left rounded hover:bg-slate-100">📂 All 14 Departments</button>
-            <button onClick={() => handleNavClick('records')} className="p-2 text-left rounded hover:bg-slate-100">🗳️ Voting, Elections & FOIA</button>
-            <button onClick={() => handleNavClick('events')} className="p-2 text-left rounded hover:bg-slate-100">📅 Farmers Market & Events</button>
+            {activeDropdown === 'visitors' && (
+              <div className="absolute left-0 top-full w-64 bg-white text-slate-800 shadow-xl border border-gray-200 p-3 grid grid-cols-1 gap-1.5 z-50 text-xs">
+                <button onClick={() => handleNavClick('events')} className="text-left hover:text-westallis-orange py-1">Community Events</button>
+                <button onClick={() => handleNavClick('events', 'farmers-market')} className="text-left hover:text-westallis-orange py-1">Farmers Market (6501 W National Ave)</button>
+                <button onClick={() => handleNavClick('events')} className="text-left hover:text-westallis-orange py-1">Bike West Allis</button>
+                <button onClick={() => handleNavClick('events')} className="text-left hover:text-westallis-orange py-1">Downtown West Allis & Visit Stallis</button>
+              </div>
+            )}
           </div>
+
+          {/* Businesses */}
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('businesses')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <button
+              onClick={() => handleNavClick('permits')}
+              className={`px-4 py-3 text-sm font-semibold tracking-wide flex items-center space-x-1 hover:bg-westallis-lightteal transition-colors ${
+                activePage === 'businesses' ? 'bg-westallis-lightteal' : ''
+              }`}
+            >
+              <span>Businesses</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-80" />
+            </button>
+
+            {activeDropdown === 'businesses' && (
+              <div className="absolute left-0 top-full w-64 bg-white text-slate-800 shadow-xl border border-gray-200 p-3 grid grid-cols-1 gap-1.5 z-50 text-xs">
+                <button onClick={() => handleNavClick('permits')} className="text-left hover:text-westallis-orange py-1">Opening a New Business</button>
+                <button onClick={() => handleNavClick('permits')} className="text-left hover:text-westallis-orange py-1">Opening a Food Business</button>
+                <button onClick={() => handleNavClick('permits')} className="text-left hover:text-westallis-orange py-1">Site Selection & Development</button>
+                <button onClick={() => handleNavClick('permits')} className="text-left hover:text-westallis-orange py-1">Permits and Licenses - Apply Online</button>
+              </div>
+            )}
+          </div>
+
+          {/* About Us */}
+          <div
+            className="relative"
+            onMouseEnter={() => setActiveDropdown('about')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <button
+              onClick={() => handleNavClick('government')}
+              className={`px-4 py-3 text-sm font-semibold tracking-wide flex items-center space-x-1 hover:bg-westallis-lightteal transition-colors ${
+                ['government', 'departments', 'records'].includes(activePage) ? 'bg-westallis-lightteal' : ''
+              }`}
+            >
+              <span>About Us</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-80" />
+            </button>
+
+            {activeDropdown === 'about' && (
+              <div className="absolute left-0 top-full w-72 bg-white text-slate-800 shadow-xl border border-gray-200 p-3 grid grid-cols-1 gap-1.5 z-50 text-xs">
+                <button onClick={() => handleNavClick('government')} className="text-left hover:text-westallis-orange py-1">Common Council & Alderpersons</button>
+                <button onClick={() => handleNavClick('government')} className="text-left hover:text-westallis-orange py-1">Mayor Dan Devine's Office</button>
+                <button onClick={() => handleNavClick('departments')} className="text-left hover:text-westallis-orange py-1">City Departments Directory</button>
+                <button onClick={() => handleNavClick('records')} className="text-left hover:text-westallis-orange py-1">Municipal Code & Public Records</button>
+                <button onClick={() => handleNavClick('fixit')} className="text-left hover:text-westallis-orange py-1">Report a Concern or Ask a Question</button>
+              </div>
+            )}
+          </div>
+
         </div>
-      )}
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-westallis-darkteal px-4 py-3 space-y-2 text-sm border-t border-westallis-lightteal">
+            <button onClick={() => handleNavClick('home')} className="block w-full text-left py-1.5 font-bold">Home / Explore</button>
+            <button onClick={() => handleNavClick('payments')} className="block w-full text-left py-1.5">Online Payments (Water, Tax, Tickets)</button>
+            <button onClick={() => handleNavClick('permits')} className="block w-full text-left py-1.5">Apply for Permits / Licenses</button>
+            <button onClick={() => handleNavClick('waste')} className="block w-full text-left py-1.5">City Dump & Garbage Schedule</button>
+            <button onClick={() => handleNavClick('parking')} className="block w-full text-left py-1.5">Parking Rules & Permits</button>
+            <button onClick={() => handleNavClick('fixit')} className="block w-full text-left py-1.5">Report a Problem (311)</button>
+            <button onClick={() => handleNavClick('government')} className="block w-full text-left py-1.5">Mayor & Common Council</button>
+            <button onClick={() => handleNavClick('departments')} className="block w-full text-left py-1.5">City Departments Directory</button>
+            <button onClick={() => handleNavClick('records')} className="block w-full text-left py-1.5">Voting & Elections</button>
+            <button onClick={() => handleNavClick('events')} className="block w-full text-left py-1.5">Farmers Market & Events</button>
+          </div>
+        )}
+      </nav>
     </header>
   );
 }
