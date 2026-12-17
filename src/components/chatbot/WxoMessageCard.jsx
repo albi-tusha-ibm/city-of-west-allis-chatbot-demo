@@ -34,10 +34,10 @@ export default function WxoMessageCard({ cardType, data, onNavigate }) {
 
           <button
             onClick={() => onNavigate('waste', 'lookup')}
-            className="w-full py-1.5 bg-westallis-teal hover:bg-westallis-darkteal text-white rounded text-xs font-semibold flex items-center justify-center space-x-1 transition-colors"
+            className="w-full py-2 bg-[#0f62fe] hover:bg-[#0043ce] text-white rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 shadow-xs transition-colors"
           >
             <span>View Full Route Schedule & Rules</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       );
@@ -72,10 +72,10 @@ export default function WxoMessageCard({ cardType, data, onNavigate }) {
 
           <button
             onClick={() => onNavigate('permits', data.id)}
-            className="w-full py-1.5 bg-[#21a179] hover:bg-[#1a8261] text-white rounded text-xs font-semibold flex items-center justify-center space-x-1 transition-colors"
+            className="w-full py-2 bg-[#21a179] hover:bg-[#1a8261] text-white rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 shadow-xs transition-colors"
           >
             <span>Apply Online via OpenGov</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       );
@@ -101,10 +101,10 @@ export default function WxoMessageCard({ cardType, data, onNavigate }) {
 
           <button
             onClick={() => onNavigate('parking', 'overnight-form')}
-            className="w-full py-1.5 bg-westallis-teal hover:bg-westallis-darkteal text-white rounded text-xs font-semibold flex items-center justify-center space-x-1 transition-colors"
+            className="w-full py-2 bg-[#0f62fe] hover:bg-[#0043ce] text-white rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 shadow-xs transition-colors"
           >
             <span>Request Free Pass or Buy Permit</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       );
@@ -128,10 +128,10 @@ export default function WxoMessageCard({ cardType, data, onNavigate }) {
 
           <button
             onClick={() => onNavigate('payments', 'water-payment')}
-            className="w-full py-1.5 bg-westallis-teal hover:bg-westallis-darkteal text-white rounded text-xs font-semibold flex items-center justify-center space-x-1 transition-colors"
+            className="w-full py-2 bg-[#0f62fe] hover:bg-[#0043ce] text-white rounded-lg text-xs font-bold flex items-center justify-center space-x-1.5 shadow-xs transition-colors"
           >
             <span>Open Online Payment Center</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       );

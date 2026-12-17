@@ -97,78 +97,78 @@ export default function HomePage({ setActivePage, onOpenChat }) {
       </section>
 
       {/* 2. Horizontal Dark Teal Quick Service Bar (Exact items from westalliswi.gov) */}
-      <section className="bg-westallis-teal text-white py-4 border-t-2 border-westallis-orange">
+      <section className="bg-[#113b4c] text-white py-4 border-t-2 border-[#e86a33]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-center">
             
             <button
               onClick={() => setActivePage('permits')}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <FileText className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">online services</span>
+              <span className="text-xs font-bold text-white tracking-wide">online services</span>
             </button>
 
             <button
               onClick={() => setActivePage('payments', 'tax')}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <Home className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">Tax Bills</span>
+              <span className="text-xs font-bold text-white tracking-wide">Tax Bills</span>
             </button>
 
             <button
               onClick={() => setActivePage('payments', 'water')}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <Droplet className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">Lead and Water</span>
+              <span className="text-xs font-bold text-white tracking-wide">Lead and Water</span>
             </button>
 
             <button
               onClick={() => setActivePage('payments', 'water')}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <CreditCard className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">Pay Water Bill</span>
+              <span className="text-xs font-bold text-white tracking-wide">Pay Water Bill</span>
             </button>
 
             <button
               onClick={() => setActivePage('payments', 'parking')}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <Car className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">Pay a Ticket</span>
+              <span className="text-xs font-bold text-white tracking-wide">Pay a Ticket</span>
             </button>
 
             <button
               onClick={() => setActivePage('fixit')}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <Shield className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">Report / Ask</span>
+              <span className="text-xs font-bold text-white tracking-wide">Report / Ask</span>
             </button>
 
             <button
               onClick={() => onOpenChat("How can I subscribe to City of West Allis notifications and newsletters?")}
-              className="p-2 hover:bg-westallis-lightteal rounded transition-colors flex flex-col items-center justify-center space-y-1 group"
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors flex flex-col items-center justify-center space-y-1.5 group"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-westallis-orange flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#e86a33] flex items-center justify-center transition-colors shadow-xs">
                 <Mail className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-semibold">Subscribe</span>
+              <span className="text-xs font-bold text-white tracking-wide">Subscribe</span>
             </button>
 
           </div>

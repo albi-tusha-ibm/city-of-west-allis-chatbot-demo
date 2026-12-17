@@ -116,63 +116,82 @@ export default function WxoChatbot({
     ]);
   };
 
-  // Discreet Floating Chat Button (Bottom Right)
+  // Eye-Catching, High-Contrast Floating Chat Trigger (Bottom Right)
   if (!isOpen) {
     return (
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-6 right-6 z-50 animate-fade-in">
         <button
           onClick={() => setIsOpen(true)}
-          className="flex items-center space-x-2 px-4 py-3 bg-westallis-teal hover:bg-westallis-darkteal text-white rounded-full shadow-lg hover:shadow-xl transition-all font-sans text-xs font-semibold"
-          aria-label="Open City Assistant"
+          className="group relative flex items-center space-x-3 px-5 py-3.5 bg-gradient-to-r from-[#0f62fe] via-[#0043ce] to-[#002d9c] hover:from-[#0043ce] hover:to-[#001d6c] text-white rounded-full shadow-2xl hover:shadow-[0_10px_30px_rgba(15,98,254,0.45)] border-2 border-white/30 transition-all duration-300 transform hover:-translate-y-0.5 font-sans"
+          aria-label="Open City AI Assistant"
         >
-          <div className="w-2.5 h-2.5 rounded-full bg-[#21a179]"></div>
-          <span>Need help? Chat with us</span>
+          {/* Pulsing Status Dot */}
+          <span className="relative flex h-3 w-3">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#11ebd5]"></span>
+          </span>
+
+          <div className="flex items-center space-x-1.5">
+            <MessageSquare className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
+            <span className="text-xs sm:text-sm font-bold tracking-tight">
+              Ask West Allis AI
+            </span>
+          </div>
+
+          <span className="hidden sm:inline-block bg-white/20 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border border-white/25">
+            watsonx
+          </span>
         </button>
       </div>
     );
   }
 
-  // Light-themed Clean IBM Carbon Interface
+  // Modern High-Contrast IBM watsonx Carbon Interface
   return (
     <div
-      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col bg-white text-slate-800 rounded-lg shadow-2xl border border-gray-300 font-sans transition-all duration-200 overflow-hidden ${
-        minimized ? 'w-72 h-12' : 'w-[94vw] sm:w-[410px] h-[580px] max-h-[85vh]'
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col bg-white text-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(15,98,254,0.25)] border-2 border-[#0f62fe]/30 font-sans transition-all duration-200 overflow-hidden ${
+        minimized ? 'w-80 h-14' : 'w-[94vw] sm:w-[420px] h-[600px] max-h-[85vh]'
       }`}
     >
-      {/* Carbon Header */}
-      <div className="bg-[#161616] text-white px-4 py-3 flex items-center justify-between flex-shrink-0">
-        <div className="flex items-center space-x-2.5">
-          <div className="w-6 h-6 rounded bg-carbon-blue text-white flex items-center justify-center text-xs font-bold">
-            <MessageSquare className="w-3.5 h-3.5" />
+      {/* High-Contrast watsonx Carbon Header */}
+      <div className="bg-gradient-to-r from-[#0f62fe] via-[#0043ce] to-[#002d9c] text-white px-4 py-3.5 flex items-center justify-between flex-shrink-0 shadow-md">
+        <div className="flex items-center space-x-3">
+          <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/30 text-white flex items-center justify-center text-sm font-bold shadow-inner">
+            <MessageSquare className="w-4 h-4 text-cyan-200" />
           </div>
           <div>
-            <h3 className="text-xs font-bold tracking-tight text-white leading-tight">
-              City of West Allis Assistant
-            </h3>
-            <span className="text-[10px] text-gray-400 block leading-none">
+            <div className="flex items-center space-x-1.5">
+              <h3 className="text-xs sm:text-sm font-extrabold tracking-tight text-white leading-tight">
+                City of West Allis AI
+              </h3>
+              <span className="bg-[#11ebd5] text-[#002d9c] text-[9px] font-black uppercase px-1.5 py-0.2 rounded font-mono">
+                watsonx
+              </span>
+            </div>
+            <span className="text-[10px] text-blue-100 block leading-tight mt-0.5">
               Powered by watsonx Orchestrate
             </span>
           </div>
         </div>
 
-        <div className="flex items-center space-x-1 text-gray-400">
+        <div className="flex items-center space-x-1 text-blue-100">
           <button
             onClick={handleResetChat}
-            className="p-1 hover:text-white rounded"
+            className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
             title="Reset conversation"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => setMinimized(!minimized)}
-            className="p-1 hover:text-white rounded"
+            className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
             title={minimized ? "Expand" : "Minimize"}
           >
             {minimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
           </button>
           <button
             onClick={() => setIsOpen(false)}
-            className="p-1 hover:text-white rounded"
+            className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
             title="Close Assistant"
           >
             <X className="w-4 h-4" />
@@ -183,7 +202,7 @@ export default function WxoChatbot({
       {!minimized && (
         <>
           {/* Messages Container */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3.5 text-xs bg-[#f4f6f8]">
+          <div className="flex-1 p-3.5 overflow-y-auto space-y-3.5 text-xs bg-[#f4f7fa]">
             {messages.map((msg) => {
               const isWxo = msg.sender === 'wxo';
               return (
@@ -192,16 +211,16 @@ export default function WxoChatbot({
                   className={`flex flex-col ${isWxo ? 'items-start' : 'items-end'}`}
                 >
                   <div
-                    className={`p-3 rounded-lg leading-relaxed max-w-[88%] ${
+                    className={`p-3.5 leading-relaxed max-w-[88%] ${
                       isWxo
-                        ? 'bg-white text-slate-800 border border-gray-200 shadow-sm'
-                        : 'bg-westallis-teal text-white shadow-sm'
+                        ? 'bg-white text-slate-900 border border-slate-200 border-l-4 border-l-[#0f62fe] rounded-2xl rounded-tl-sm shadow-sm'
+                        : 'bg-[#0f62fe] text-white rounded-2xl rounded-tr-sm shadow-md'
                     }`}
                   >
-                    <div className="whitespace-pre-line">
+                    <div className="whitespace-pre-line text-[12px] sm:text-[13px]">
                       {msg.text.split('\n').map((line, idx) => {
                         if (line.startsWith('**') && line.endsWith('**')) {
-                          return <p key={idx} className="font-bold text-slate-900 my-0.5">{line.replace(/\*\*/g, '')}</p>;
+                          return <p key={idx} className="font-bold text-slate-900 my-1">{line.replace(/\*\*/g, '')}</p>;
                         }
                         if (line.startsWith('• ') || line.startsWith('- ')) {
                           return <p key={idx} className="pl-2 my-0.5">{line}</p>;
@@ -223,24 +242,24 @@ export default function WxoChatbot({
 
                     {/* Navigation Direct Link */}
                     {isWxo && msg.navigation && (
-                      <div className="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-between">
+                      <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
                         <button
                           onClick={() => onNavigate(msg.navigation.page, msg.navigation.anchor)}
-                          className="px-2.5 py-1 bg-westallis-teal hover:bg-westallis-darkteal text-white font-semibold rounded text-[11px] flex items-center space-x-1 transition-colors"
+                          className="px-3 py-1.5 bg-[#0f62fe] hover:bg-[#0043ce] text-white font-bold rounded-lg text-[11px] flex items-center space-x-1.5 shadow-sm transition-colors"
                         >
                           <span>{msg.navigation.title}</span>
-                          <ArrowRight className="w-3 h-3" />
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex items-center space-x-2 text-[10px] text-gray-400 mt-1 px-1">
+                  <div className="flex items-center space-x-2 text-[10px] text-slate-400 mt-1 px-1">
                     <span>{msg.timestamp}</span>
                     {isWxo && (
                       <button
                         onClick={() => handleSpeak(msg.id, msg.text)}
-                        className={`hover:text-slate-700 ${speakingId === msg.id ? 'text-westallis-teal font-bold' : ''}`}
+                        className={`hover:text-[#0f62fe] ${speakingId === msg.id ? 'text-[#0f62fe] font-bold' : ''}`}
                         title="Read aloud"
                       >
                         <Volume2 className="w-3 h-3 inline" />
@@ -250,12 +269,12 @@ export default function WxoChatbot({
 
                   {/* Suggestion Chips */}
                   {isWxo && msg.suggestions && msg.suggestions.length > 0 && (
-                    <div className="pt-1.5 flex flex-wrap gap-1 max-w-[90%]">
+                    <div className="pt-1.5 flex flex-wrap gap-1.5 max-w-[92%]">
                       {msg.suggestions.map((sug, sIdx) => (
                         <button
                           key={sIdx}
                           onClick={() => handleUserSubmit(sug)}
-                          className="text-[11px] bg-white hover:bg-gray-100 text-westallis-teal border border-gray-300 px-2 py-0.5 rounded transition-colors text-left"
+                          className="text-[11px] font-medium bg-white hover:bg-blue-50 text-[#0f62fe] hover:text-[#0043ce] border border-blue-200 hover:border-blue-400 px-2.5 py-1 rounded-full transition-all shadow-xs text-left"
                         >
                           {sug}
                         </button>
@@ -268,11 +287,11 @@ export default function WxoChatbot({
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center space-x-1.5 text-gray-500 text-[11px] p-2 bg-white rounded border border-gray-200 max-w-[120px]">
-                <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></span>
-                <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce [animation-delay:0.4s]"></span>
-                <span className="text-[10px] text-gray-400 ml-1">Searching...</span>
+              <div className="flex items-center space-x-1.5 text-slate-500 text-[11px] p-2.5 bg-white rounded-xl border border-slate-200 shadow-xs max-w-[130px]">
+                <span className="w-2 h-2 bg-[#0f62fe] rounded-full animate-bounce"></span>
+                <span className="w-2 h-2 bg-[#0f62fe] rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                <span className="w-2 h-2 bg-[#0f62fe] rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                <span className="text-[10px] text-slate-500 ml-1 font-semibold">Searching...</span>
               </div>
             )}
 
@@ -280,13 +299,13 @@ export default function WxoChatbot({
           </div>
 
           {/* Quick Frequent Prompts Strip */}
-          <div className="bg-white border-t border-gray-200 px-2.5 py-1.5 overflow-x-auto whitespace-nowrap scrollbar-none flex items-center space-x-1.5 text-[11px]">
-            <span className="text-[10px] font-bold text-gray-400 uppercase">Popular:</span>
+          <div className="bg-white border-t border-slate-200 px-3 py-2 overflow-x-auto whitespace-nowrap scrollbar-none flex items-center space-x-1.5 text-[11px]">
+            <span className="text-[10px] font-bold text-[#0f62fe] uppercase tracking-wider">Quick:</span>
             {wxoQuickPrompts.slice(0, 4).map((p, idx) => (
               <button
                 key={idx}
                 onClick={() => handleUserSubmit(p)}
-                className="inline-block bg-gray-100 hover:bg-gray-200 text-slate-700 px-2 py-0.5 rounded text-[11px] transition-colors"
+                className="inline-block bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0f62fe] border border-slate-200 hover:border-blue-300 px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors"
               >
                 {p}
               </button>
@@ -294,7 +313,7 @@ export default function WxoChatbot({
           </div>
 
           {/* Chat Input */}
-          <div className="p-2.5 bg-white border-t border-gray-200">
+          <div className="p-3 bg-white border-t border-slate-200">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -307,15 +326,15 @@ export default function WxoChatbot({
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
                 placeholder="Ask about permits, garbage day, water bills..."
-                className="w-full bg-[#f4f6f8] border border-gray-300 focus:border-westallis-teal rounded pl-3 pr-10 py-2 text-xs text-slate-800 placeholder-gray-400 focus:outline-none focus:bg-white"
+                className="w-full bg-[#f4f7fa] border border-slate-300 focus:border-[#0f62fe] rounded-xl pl-3.5 pr-11 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#0f62fe]/20 transition-all"
               />
               <button
                 type="submit"
                 disabled={!inputQuery.trim()}
-                className="absolute right-1.5 p-1.5 text-westallis-teal hover:text-westallis-orange disabled:opacity-30"
+                className="absolute right-1.5 p-2 bg-[#0f62fe] hover:bg-[#0043ce] disabled:bg-slate-200 text-white disabled:text-slate-400 rounded-lg transition-colors shadow-xs"
                 aria-label="Send"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-3.5 h-3.5" />
               </button>
             </form>
           </div>
