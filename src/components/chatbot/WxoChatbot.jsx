@@ -4,6 +4,8 @@ import {
   X,
   Minimize2,
   Maximize2,
+  Expand,
+  Shrink,
   MessageSquare,
   RotateCcw,
   Volume2,
@@ -36,6 +38,7 @@ export default function WxoChatbot({
   const [inputQuery, setInputQuery] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [minimized, setMinimized] = useState(false);
+  const [enlarged, setEnlarged] = useState(false);
   const [speakingId, setSpeakingId] = useState(null);
 
   const messagesEndRef = useRef(null);
@@ -150,21 +153,25 @@ export default function WxoChatbot({
   return (
     <div
       className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col bg-white text-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(15,98,254,0.25)] border-2 border-[#0f62fe]/30 font-sans transition-all duration-200 overflow-hidden ${
-        minimized ? 'w-80 h-14' : 'w-[94vw] sm:w-[420px] h-[600px] max-h-[85vh]'
+        minimized
+          ? 'w-[94vw] sm:w-96 h-auto'
+          : enlarged
+            ? 'w-[96vw] sm:w-[720px] lg:w-[860px] max-w-[96vw] h-[85vh]'
+            : 'w-[94vw] sm:w-[420px] h-[600px] max-h-[85vh]'
       }`}
     >
       {/* High-Contrast watsonx Carbon Header */}
       <div className="bg-gradient-to-r from-[#0f62fe] via-[#0043ce] to-[#002d9c] text-white px-4 py-3.5 flex items-center justify-between flex-shrink-0 shadow-md">
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-xl bg-white/15 border border-white/30 text-white flex items-center justify-center text-sm font-bold shadow-inner">
+        <div className="flex items-center space-x-3 min-w-0">
+          <div className="w-8 h-8 flex-shrink-0 rounded-xl bg-white/15 border border-white/30 text-white flex items-center justify-center text-sm font-bold shadow-inner">
             <MessageSquare className="w-4 h-4 text-cyan-200" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center space-x-1.5">
-              <h3 className="text-xs sm:text-sm font-extrabold tracking-tight text-white leading-tight">
+              <h3 className="text-xs sm:text-sm font-extrabold tracking-tight text-white leading-tight whitespace-nowrap">
                 City of West Allis AI
               </h3>
-              <span className="bg-[#11ebd5] text-[#002d9c] text-[9px] font-black uppercase px-1.5 py-0.2 rounded font-mono">
+              <span className="bg-[#11ebd5] text-[#002d9c] text-[9px] font-black uppercase px-1.5 py-0.5 rounded font-mono leading-none flex-shrink-0">
                 watsonx
               </span>
             </div>
@@ -174,7 +181,7 @@ export default function WxoChatbot({
           </div>
         </div>
 
-        <div className="flex items-center space-x-1 text-blue-100">
+        <div className="flex items-center space-x-1 text-blue-100 flex-shrink-0 ml-2">
           <button
             onClick={handleResetChat}
             className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
@@ -182,6 +189,15 @@ export default function WxoChatbot({
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
+          {!minimized && (
+            <button
+              onClick={() => setEnlarged(!enlarged)}
+              className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              title={enlarged ? "Restore size" : "Enlarge"}
+            >
+              {enlarged ? <Shrink className="w-3.5 h-3.5" /> : <Expand className="w-3.5 h-3.5" />}
+            </button>
+          )}
           <button
             onClick={() => setMinimized(!minimized)}
             className="p-1.5 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
